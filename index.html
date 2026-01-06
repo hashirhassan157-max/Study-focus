@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FocusGuard v3.1</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Study Focus 📱🚫</h1>
+    </header>
+
+    <div class="cam-wrapper">
+        <div id="loader" class="loading-overlay">Loading AI Model...</div>
+        <div id="focusTimer" class="timer-badge">
+            <span class="timer-icon">⏱️</span>
+            <span id="timerDisplay">00:00</span>
+            <div id="scoreDisplay" class="score-badge">🏆 0 pts</div>
+        </div>
+        <video id="video" playsinline muted autoplay></video>
+        <canvas id="canvas"></canvas>
+
+        <div class="status-bar">
+            <span id="status" class="status-text status-loading">Waiting...</span>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button onclick="toggleSettings()" class="btn-settings">⚙️</button>
+        <button onclick="toggleLogs()" class="btn-settings" style="margin-left:5px;">📜</button>
+        <button onclick="openStats()" class="btn-settings" style="margin-left:5px;">📊</button>
+        <button id="startBtn" class="btn-start" onclick="startApp()">Start</button>
+        <button id="breakBtn" class="btn-break" onclick="startBreak()">☕ Break</button>
+        <button id="stopBtn" class="btn-stop" onclick="stopApp()" disabled>Stop</button>
+    </div>
+
+    <div id="logPanel" class="log-panel">
+        <div style="font-weight:bold; margin-bottom:10px; text-align:center; color:#333;">
+            Distraction History
+        </div>
+        <div id="logList">
+            <div style="color:#999; text-align:center; font-style:italic;">No logs yet...</div>
+        </div>
+    </div>
+
+    <div id="modalOverlay" class="modal-overlay" onclick="toggleSettings()"></div>
+    <div id="settingsModal" class="settings-modal">
+        <h3>Settings</h3>
+
+        <div class="setting-group">
+            <label>☕ Break Duration (Minutes):</label>
+            <input type="number" id="breakInput" value="5" min="1" max="60" onchange="updateBreakTime(this.value)">
+        </div>
+
+        <div class="setting-group">
+            <label>👁️ Sensitivity: <span id="sensValue" style="color:var(--primary)">50%</span></label>
+            <input type="range" min="10" max="90" value="50" oninput="updateSensitivity(this.value)">
+        </div>
+
+        <div class="setting-group">
+            <label>🔔 Custom Alarm:</label>
+            <label class="file-upload">
+                📂 Click to Upload MP3
+                <input type="file" accept="audio/*" style="display:none" onchange="uploadAlarm(this)">
+            </label>
+            <div id="fileName" style="font-size: 0.8rem; margin-top: 5px; color: var(--success);">Using: Default Alarm
+            </div>
+        </div>
+
+        <button onclick="toggleSettings()" class="btn-start" style="width:100%">Save & Close</button>
+    </div>
+
+    <div class="privacy-text">*Privacy Note: Detection runs in browser. No video sent to server.</div>
+    <!-- Stats Modal -->
+    <div id="statsModal" class="settings-modal" style="z-index: 160;">
+        <h3>Weekly Focus 📊</h3>
+
+        <div style="display:flex; justify-content:space-around; margin-bottom:15px;">
+            <div style="text-align:center;">
+                <div style="font-size:0.8rem; color:#666;">Today</div>
+                <div id="todayTime" style="font-size:1.2rem; font-weight:bold; color:var(--primary);">0m</div>
+            </div>
+            <div style="text-align:center;">
+                <div style="font-size:0.8rem; color:#666;">Total Score</div>
+                <div id="totalScoreModal" style="font-size:1.2rem; font-weight:bold; color:#f59e0b;">0</div>
+            </div>
+        </div>
+
+        <div id="weeklyChart" class="chart-container">
+        </div>
+
+        <button onclick="closeStats()" class="btn-start" style="width:100%; margin-top:20px;">Close</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

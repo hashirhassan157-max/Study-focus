@@ -1,0 +1,425 @@
+:root {
+    --primary: #4f46e5;
+    --danger: #ef4444;
+    --success: #10b981;
+    --bg: #000000;
+    --card: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- HEADER & STATUS --- */
+header {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 0.5rem 1.5rem;
+    border-radius: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    white-space: nowrap;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--primary);
+}
+
+.status-bar {
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    min-width: 150px;
+}
+
+.status-text {
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.status-loading {
+    color: #888;
+}
+
+.status-safe {
+    color: var(--success);
+}
+
+.status-detected {
+    color: var(--danger);
+}
+
+.status-break {
+    color: #f59e0b;
+}
+
+/* --- CAMERA AREA --- */
+.cam-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 10;
+}
+
+/* --- CONTROLS --- */
+.controls {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px;
+    border-radius: 16px;
+    backdrop-filter: blur(5px);
+    width: 90%;
+    max-width: 500px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 0.8rem 1rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s;
+    font-size: 0.9rem;
+    flex: 1;
+    white-space: nowrap;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-start {
+    background-color: var(--primary);
+    color: white;
+}
+
+.btn-stop {
+    background-color: #333;
+    color: white;
+}
+
+.btn-break {
+    background-color: #f59e0b;
+    color: white;
+}
+
+.btn-settings {
+    flex: 0 0 auto;
+    background-color: #e5e7eb;
+    color: #333;
+    font-size: 1.2rem;
+    padding: 0.8rem;
+}
+
+/* --- SETTINGS MODAL --- */
+.settings-modal {
+    position: absolute;
+    bottom: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    width: 85%;
+    max-width: 350px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    z-index: 150;
+    display: none;
+    text-align: center;
+}
+
+.settings-modal h3 {
+    margin-top: 0;
+    color: #333;
+}
+
+.setting-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.setting-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+input[type=range] {
+    width: 100%;
+}
+
+/* New Input Styling */
+input[type=number] {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.file-upload {
+    border: 2px dashed #ccc;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    color: #666;
+    font-size: 0.9rem;
+    display: block;
+}
+
+.file-upload:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 140;
+    display: none;
+}
+
+.privacy-text {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 10px;
+    z-index: 50;
+    pointer-events: none;
+}
+
+.loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    display: none;
+}
+
+/* --- NEW: Focus Timer Styles --- */
+.timer-badge {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+/* Icon inside the timer */
+.timer-icon {
+    font-size: 1.2rem;
+}
+
+/* Mobile Adjustment: Move it below the header so it fits */
+@media (max-width: 600px) {
+    .timer-badge {
+        top: 65px;
+        /* Below the main title */
+        right: 50%;
+        transform: translateX(50%);
+        /* Center it on mobile */
+        width: max-content;
+        padding: 0.3rem 0.8rem;
+        font-size: 0.9rem;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(4px);
+    }
+}
+
+/* --- NEW: Log Panel Styles --- */
+.log-panel {
+    position: absolute;
+    top: 90px;
+    left: 20px;
+    width: 220px;
+    max-height: 300px;
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 60;
+    font-size: 0.85rem;
+    display: none;
+    /* Hidden by default */
+}
+
+/* Mobile: Move logs to bottom so they don't block the face */
+@media (max-width: 600px) {
+    .log-panel {
+        top: auto;
+        bottom: 157px;
+        /* Just above the controls */
+        left: 50%;
+        transform: translateX(-50%);
+        width: 85%;
+        max-height: 130px;
+    }
+}
+
+.log-entry {
+    margin-bottom: 6px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.log-time {
+    color: #888;
+    font-size: 0.75rem;
+}
+
+.log-red {
+    color: var(--danger);
+    font-weight: bold;
+}
+
+.log-green {
+    color: var(--success);
+    font-weight: bold;
+}
+
+/* --- NEW: Score & Graph Styles --- */
+.score-badge {
+    position: absolute;
+    top: 50px;
+    left: 30px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 60;
+    transition: transform 0.2s;
+}
+
+/* Mobile: Center score below timer */
+@media (max-width: 600px) {
+    .score-badge {
+        top: 105px;
+        /* Below the timer */
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 0.3rem 0.8rem;
+        font-size: 0.9rem;
+        background: rgba(255, 255, 255, 0.8);
+    }
+}
+
+/* Chart Container */
+.chart-container {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    height: 150px;
+    margin-top: 20px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #eee;
+}
+
+.chart-bar-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 12%;
+    /* Fits 7 days */
+}
+
+.chart-bar {
+    width: 100%;
+    background: var(--primary);
+    border-radius: 4px 4px 0 0;
+    transition: height 0.5s ease;
+    min-height: 4px;
+    /* Ensure visible even if 0 */
+}
+
+.chart-label {
+    font-size: 0.7rem;
+    color: #666;
+    margin-top: 5px;
+}
